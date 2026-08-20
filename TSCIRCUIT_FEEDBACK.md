@@ -12,7 +12,7 @@
 
 ## Highest-impact improvements
 
-1. Make imported components electrically trustworthy. The ESDA25L import inferred invalid internal pin connectivity and crashed core; IRM-20-24 initially used `+V`/`-V` aliases that core rejected; and the 16-contact USB-C receptacle arrived with labels that did not describe its combined power contacts. Imports should run a symbol/footprint/pin-alias validation pass and show a compact datasheet-oriented pin map before acceptance.
+1. Make imported components electrically and mechanically trustworthy. The ESDA25L import inferred invalid internal pin connectivity and crashed core; IRM-20-24 initially used `+V`/`-V` aliases that core rejected; and the 16-contact USB-C receptacle arrived with labels that did not describe its combined power contacts. JLCPCB C5168775, a TE wire-to-board screw terminal, imported as a generic `<chip>` with only a `radial_p10mm_od2mm_id1.4mm` footprint: the copper was correct, but there was no body outline, courtyard, connector semantics, or wire-entry direction. Imports should recognize terminal-block categories, emit `<connector>`, preserve the vendor body/courtyard, run a symbol/footprint/pin-alias validation pass, and show a compact datasheet-oriented pin map before acceptance.
 
 2. Treat manufacturability rules as first-class. The default autorouter generated 0.30 mm pads over 0.20 mm drills, only a 0.05 mm annular ring. `pcbStyle` alone did not affect those autorouter vias because explicit route-point diameters won; the separate `minViaPadDiameter` and `minViaHoleDiameter` props were also required. A board-manufacturer preset should set drill, annular ring, trace/space, soldermask sliver, copper-to-edge, and finished-hole rules together, and the DRC should report annular-ring margin explicitly.
 
@@ -34,6 +34,7 @@
 - `voltage` is not a capacitor prop; the useful manufacturing field is `maxVoltageRating`.
 - Net-name identifier rules were not documented clearly; names beginning with a digit failed.
 - Numeric `pcbPath` points are component-local by default. My first apparently global coordinates routed outside the board. A global coordinate mode and a documentation example would help.
+- Connector accessibility inference ignored a 180° change from `pcbRotation={90}` to `pcbRotation={270}` for the imported terminal and reported the same `cable_insertion_center` both times. An explicit `<footprint insertionDirection="from_bottom">` was needed to describe the physical wire-entry face. Importers should populate that field, and the 3D snapshot/cache should visibly invalidate when only CAD rotation changes.
 - The CLI supports Gerber export even though older workflow text still says fabrication export requires the web UI.
 - `tsci search` has no result-limit option, which makes scripted exact-part selection noisier.
 - The parts engine proposed a low-confidence copper-overlap match for a 0402 capacitor; a configurable minimum match score and a hard “exact footprint only” project policy would be useful.

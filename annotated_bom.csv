@@ -1,5 +1,5 @@
 Designator,Qty,Value_or_MPN,Package,Manufacturer,Suggested_order_code,Population,Notes
-J1,1,DB2EVC-5.08-2P-GN,5.08mm THT,Degson,C395734,Populate,Mating pluggable terminal required
+J1,1,282838-2,10mm THT,TE Connectivity,C5168775,Populate,Direct 2-position side-entry screw terminal; 13.5A 600Vac
 F1,1,2010T1A250V,Radial THT,,C354900,Populate,1A 250V fuse
 RV1,1,MOV-14D471K,Radial THT,,C1527439,Populate,300Vac-class MOV
 PS1,1,IRM-20-24,Encapsulated THT,Mean Well,C194964,Populate,Exact safety-approved module only

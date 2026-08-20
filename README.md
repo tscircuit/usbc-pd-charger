@@ -1,6 +1,6 @@
 # 18 W USB-C PD mains charger prototype
 
-This tscircuit project implements an isolated USB-C Power Delivery source for a nominal US 120 Vac branch circuit. It is intentionally a bench/prototype PCB, not a finished plug-in consumer product: mains enters through a pluggable terminal rather than integral NEMA blades, and the board requires a certified enclosure and independent safety review.
+This tscircuit project implements an isolated USB-C Power Delivery source for a nominal US 120 Vac branch circuit. It is intentionally a bench/prototype PCB, not a finished plug-in consumer product: mains enters through a 600 Vac direct wire-clamp terminal rather than integral NEMA blades, and the board requires a certified enclosure and independent safety review.
 
 ## Electrical target
 
@@ -11,6 +11,7 @@ This tscircuit project implements an isolated USB-C Power Delivery source for a 
 - Regulation: ST1S14 buck converter with the resistor ladder used by ST's STEVAL-ISC004V1 reference design.
 - VBUS switching/protection: back-to-back Si4925DDY P-channel MOSFETs, CC-line ESD protection, and ESDA25P35 VBUS surge protection.
 - Board: 136 mm × 52 mm, two layers, 0.60/0.30 mm vias, manually routed top-layer mains copper, and an 8 mm copper-free primary/SELV corridor under the encapsulated module.
+- AC terminal: TE Connectivity 282838-2 (JLCPCB C5168775), 2-position direct wire-to-board screw clamp, 10 mm pitch, 13.5 A, 600 Vac, rotated with its side-entry openings facing the left board edge.
 
 The feedback ladder produces approximately 5.02, 9.04, 12.03, 15.01, and 19.99 V from the ST1S14's 1.22 V reference. The STUSB4710A NVM must advertise matching PDOs before a USB-C sink is attached.
 

@@ -5,7 +5,7 @@
 - [ ] Open the Gerber ZIP in an independent viewer and confirm a 136 mm × 52 mm outline.
 - [ ] Confirm the 8 mm primary/SELV corridor contains no top or bottom copper, vias, or plated holes.
 - [ ] Confirm all mains traces are top-layer only and keep at least the intended several-millimetre separation between line and neutral.
-- [ ] Verify every imported footprint against its current vendor drawing, especially J1, PS1, U1, U2, Q1, J2, D2, and D3.
+- [ ] Verify every imported footprint against its current vendor drawing, especially J1 (TE 282838-2 / JLCPCB C5168775), PS1, U1, U2, Q1, J2, D2, and D3.
 - [ ] Verify the USB-C receptacle contact order against LCSC C7431072; the imported labels required manual correction.
 - [ ] Confirm the QFN-24 exposed-pad land pattern and stencil aperture with the STUSB4710A package drawing.
 - [ ] Review U1 and U2 exposed-pad thermal conduction. This prototype routes both pads to ground, but a production spin should add a reviewed ground-plane/thermal-via pattern.

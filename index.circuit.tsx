@@ -1,6 +1,6 @@
 import { A_2010T1A250V } from "./imports/A_2010T1A250V"
 import { A_7447709680 } from "./imports/A_7447709680"
-import { WireTerminal } from "./imports/DB2EVC_5_08_2P_GN"
+import { WireTerminal } from "./imports/A_282838_2"
 import { ESDA25P35_1U1M } from "./imports/ESDA25P35_1U1M"
 import { IRM_20_24 } from "./imports/IRM_20_24"
 import { MOV_14D471K } from "./imports/MOV_14D471K"
@@ -191,8 +191,9 @@ export default () => (
     <pcbnoteline x1={-20} y1={-26} x2={-20} y2={26} strokeWidth="0.4mm" isDashed />
     <pcbnotetext text="PRIMARY | REINFORCED ISOLATION BARRIER | SELV" pcbX={-20} pcbY={24} fontSize="1mm" />
 
-    {/* AC input and protection. J1 mates with Degson DB2EK-5.08-2P-GN-S. */}
-    <WireTerminal name="J1" pcbX={-59} pcbY={0} schX={-13} schY={6} schSheetName="main" schSectionName="ac_input" />
+    {/* AC input and protection. The direct wire-clamp terminal is rotated so
+        its side-entry wire openings face outward at the left board edge. */}
+    <WireTerminal name="J1" pcbX={-62} pcbY={0} pcbRotation={270} schX={-13} schY={6} schSheetName="main" schSectionName="ac_input" />
     <A_2010T1A250V name="F1" pcbX={-43} pcbY={-19} schX={-10} schY={6} schSheetName="main" schSectionName="ac_input" />
     <MOV_14D471K name="RV1" pcbX={-55} pcbY={19} schX={-10} schY={3.5} schSheetName="main" schSectionName="ac_input" />
     <IRM_20_24 name="PS1" pcbX={-20} pcbY={0} schX={-4} schY={6} schSheetName="main" schSectionName="isolated_supply" />
@@ -204,7 +205,8 @@ export default () => (
       to=".F1 > .pin1"
       schDisplayLabel="LINE"
       width="1mm"
-      pcbPath={[{ x: -5, y: -6 }, { x: -5, y: -21.5 }, { x: 13.46, y: -21.5 }]}
+      pcbPathRelativeTo=".F1 > .pin1"
+      pcbPath={[{ x: -22, y: 0 }, { x: -22, y: 24 }, { x: -19, y: 24 }]}
     />
     <trace
       from=".F1 > .pin2"
@@ -398,10 +400,10 @@ export default () => (
     <trace from=".J2 > .VBUS_R" to="net.VBUS" width="1.5mm" />
     <trace from=".J2 > .GND_L" to="net.GND" width="1.5mm" />
     <trace from=".J2 > .GND_R" to="net.GND" width="1.5mm" />
-    <trace from=".J2 > .SHIELD1" to="net.GND" width="0.5mm" />
-    <trace from=".J2 > .SHIELD2" to="net.GND" width="0.5mm" />
-    <trace from=".J2 > .SHIELD3" to="net.GND" width="0.5mm" />
-    <trace from=".J2 > .SHIELD4" to="net.GND" width="0.5mm" />
+    <trace name="USB_SHIELD_BOTTOM" from=".J2 > .SHIELD1" to=".J2 > .SHIELD4" width="0.5mm" pcbPath={[".J2 > .SHIELD4"]} />
+    <trace name="USB_SHIELD_TOP" from=".J2 > .SHIELD2" to=".J2 > .SHIELD3" width="0.5mm" pcbPath={[".J2 > .SHIELD3"]} />
+    <trace name="USB_SHIELD_TO_GND_R" from=".J2 > .SHIELD3" to=".J2 > .GND_R" width="0.5mm" pcbPath={[".J2 > .GND_R"]} />
+    <trace name="USB_SHIELD_TO_GND_L" from=".J2 > .SHIELD4" to=".J2 > .GND_L" width="0.5mm" pcbPath={[".J2 > .GND_L"]} />
     <trace from=".C11 > .pin1" to="net.VBUS" width="1mm" />
     <trace from=".C11 > .pin2" to="net.GND" width="1mm" />
     <trace from=".D3 > .pin1" to="net.VBUS" width="0.5mm" />
