@@ -1,6 +1,6 @@
 {
   "name": "@tsci/seveibar.usbc-pd-charger",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "18 W USB-C PD wall charger reference design built with tscircuit",
   "main": "index.circuit.tsx",
   "keywords": [
