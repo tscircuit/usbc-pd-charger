@@ -1,6 +1,6 @@
 import { A_2010T1A250V } from "./imports/A_2010T1A250V"
 import { A_7447709680 } from "./imports/A_7447709680"
-import { DB2EVC_5_08_2P_GN } from "./imports/DB2EVC_5_08_2P_GN"
+import { WireTerminal } from "./imports/DB2EVC_5_08_2P_GN"
 import { ESDA25P35_1U1M } from "./imports/ESDA25P35_1U1M"
 import { IRM_20_24 } from "./imports/IRM_20_24"
 import { MOV_14D471K } from "./imports/MOV_14D471K"
@@ -192,7 +192,7 @@ export default () => (
     <pcbnotetext text="PRIMARY | REINFORCED ISOLATION BARRIER | SELV" pcbX={-20} pcbY={24} fontSize="1mm" />
 
     {/* AC input and protection. J1 mates with Degson DB2EK-5.08-2P-GN-S. */}
-    <DB2EVC_5_08_2P_GN name="J1" pcbX={-59} pcbY={0} schX={-13} schY={6} schSheetName="main" schSectionName="ac_input" />
+    <WireTerminal name="J1" pcbX={-59} pcbY={0} schX={-13} schY={6} schSheetName="main" schSectionName="ac_input" />
     <A_2010T1A250V name="F1" pcbX={-43} pcbY={-19} schX={-10} schY={6} schSheetName="main" schSectionName="ac_input" />
     <MOV_14D471K name="RV1" pcbX={-55} pcbY={19} schX={-10} schY={3.5} schSheetName="main" schSectionName="ac_input" />
     <IRM_20_24 name="PS1" pcbX={-20} pcbY={0} schX={-4} schY={6} schSheetName="main" schSectionName="isolated_supply" />

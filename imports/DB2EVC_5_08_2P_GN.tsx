@@ -1,13 +1,15 @@
-import type { ChipProps } from "@tscircuit/props"
+import type { ConnectorProps } from "@tscircuit/props"
 
 const pinLabels = {
-  pin1: ["pin1"],
-  pin2: ["pin2"]
+  pin1: ["LINE", "L"],
+  pin2: ["NEUTRAL", "N"]
 } as const
 
-export const DB2EVC_5_08_2P_GN = (props: ChipProps<typeof pinLabels>) => {
+/** Two-position 5.08 mm pluggable wire terminal for mains input. */
+export const WireTerminal = (props: ConnectorProps) => {
   return (
-    <chip
+    <connector
+      pinCount={2}
       pinLabels={pinLabels}
       supplierPartNumbers={{
   "jlcpcb": [
